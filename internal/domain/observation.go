@@ -5,7 +5,7 @@ type HookType string
 
 const (
 	HookSessionStart     HookType = "session_start"
-	HookUserPromptSubmit HookType = "user_prompt_submit"
+	HookUserPromptSubmit HookType = "user_prompt"
 	HookPostToolUse      HookType = "post_tool_use"
 	HookStop             HookType = "stop"
 	HookSessionEnd       HookType = "session_end"
@@ -24,4 +24,5 @@ type Observation struct {
 	Provenance     string   `json:"provenance"`
 	Forgotten      bool     `json:"forgotten"`
 	ForgottenAt    int64    `json:"forgotten_at,omitempty"`
+	CreatedAt      int64    `json:"created_at"`
 }

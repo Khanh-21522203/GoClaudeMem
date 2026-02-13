@@ -102,6 +102,8 @@ type StatusResponse struct {
 	OldestTimestamp  int64
 	NewestTimestamp  int64
 	FTSStatus        domain.FTSStatus
+	QueueDepth       int64
+	EventsDropped    int64
 	MaxDBSizeBytes   int64
 	DBUsagePercent   float64
 }
@@ -268,6 +270,7 @@ func (e *Engine) Get(ctx context.Context, req GetRequest) (*GetResponse, error) 
 			Provenance:     obs.Provenance,
 			Forgotten:      obs.Forgotten,
 			ForgottenAt:    forgottenAt,
+			CreatedAt:      obs.CreatedAt,
 		},
 	}, nil
 }

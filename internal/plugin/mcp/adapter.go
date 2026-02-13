@@ -118,6 +118,9 @@ func (a *Adapter) handleMemorySearch(ctx context.Context, params memorySearchPar
 	if params.Query == "" {
 		return nil, domain.ErrInvalidParams("query is required")
 	}
+	if len(params.Query) > 512 {
+		return nil, domain.ErrInvalidParams("query exceeds max length of 512 characters")
+	}
 	limit := params.Limit
 	if limit <= 0 {
 		limit = 10
@@ -220,6 +223,9 @@ func (a *Adapter) handleIndexQuery(ctx context.Context, params indexQueryParams)
 	if params.Query == "" {
 		return nil, domain.ErrInvalidParams("query is required")
 	}
+	if len(params.Query) > 512 {
+		return nil, domain.ErrInvalidParams("query exceeds max length of 512 characters")
+	}
 	limit := params.Limit
 	if limit <= 0 {
 		limit = 10
@@ -283,6 +289,9 @@ func (a *Adapter) handlePageIndexBuild(ctx context.Context, params pageIndexBuil
 func (a *Adapter) handlePageIndexSearch(ctx context.Context, params pageIndexSearchParams) (*engine.PageIndexSearchResponse, error) {
 	if params.Query == "" {
 		return nil, domain.ErrInvalidParams("query is required")
+	}
+	if len(params.Query) > 512 {
+		return nil, domain.ErrInvalidParams("query exceeds max length of 512 characters")
 	}
 	limit := params.Limit
 	if limit <= 0 {

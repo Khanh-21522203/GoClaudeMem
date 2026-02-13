@@ -200,9 +200,18 @@ func (s *Store) InsertBatch(ctx context.Context, observations []*Observation) er
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	tx, err := s.db.BeginTx(ctx, nil)
+	// Use IMMEDIATE to acquire write lock upfront, avoiding deadlocks with concurrent readers.
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{})
 	if err != nil {
 		return err
+	}
+	if _, err := tx.ExecContext(ctx, "ROLLBACK; BEGIN IMMEDIATE"); err != nil {
+		// Fallback: if we can't upgrade, just use the existing transaction.
+		tx.Rollback()
+		tx, err = s.db.BeginTx(ctx, nil)
+		if err != nil {
+			return err
+		}
 	}
 	defer tx.Rollback()
 

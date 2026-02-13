@@ -114,6 +114,8 @@ func (a *MemoryEngineAdapter) Status(ctx context.Context) (*MemoryStatusResponse
 		OldestTimestamp:  resp.OldestTimestamp,
 		NewestTimestamp:  resp.NewestTimestamp,
 		FTSStatus:        resp.FTSStatus,
+		QueueDepth:       resp.QueueDepth,
+		EventsDropped:    resp.EventsDropped,
 		MaxDBSizeBytes:   resp.MaxDBSizeBytes,
 		DBUsagePercent:   resp.DBUsagePercent,
 	}, nil

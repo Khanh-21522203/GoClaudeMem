@@ -80,9 +80,9 @@ func TestEngine_Search(t *testing.T) {
 	ctx := context.Background()
 	now := time.Now().UnixMilli()
 
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "fix the auth bug in middleware", "", now-1000)
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "refactor database connection pool", "", now-500)
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "add authentication tests", "", now)
+	insertTestObs(t, e, "sess-1", "user_prompt", "fix the auth bug in middleware", "", now-1000)
+	insertTestObs(t, e, "sess-1", "user_prompt", "refactor database connection pool", "", now-500)
+	insertTestObs(t, e, "sess-1", "user_prompt", "add authentication tests", "", now)
 
 	resp, err := e.Search(ctx, SearchRequest{
 		Query: "auth",
@@ -107,8 +107,8 @@ func TestEngine_Search_SessionAffinity(t *testing.T) {
 	ctx := context.Background()
 	now := time.Now().UnixMilli()
 
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "implement authentication handler for JWT tokens", "", now-1000)
-	insertTestObs(t, e, "sess-2", "user_prompt_submit", "refactor authentication middleware to validate tokens", "", now)
+	insertTestObs(t, e, "sess-1", "user_prompt", "implement authentication handler for JWT tokens", "", now-1000)
+	insertTestObs(t, e, "sess-2", "user_prompt", "refactor authentication middleware to validate tokens", "", now)
 
 	resp, err := e.Search(ctx, SearchRequest{
 		Query:     "authentication",
@@ -134,9 +134,9 @@ func TestEngine_Timeline(t *testing.T) {
 	ctx := context.Background()
 	now := time.Now().UnixMilli()
 
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "first event", "", now-60000)
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "second event", "", now-30000)
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "third event", "", now)
+	insertTestObs(t, e, "sess-1", "user_prompt", "first event", "", now-60000)
+	insertTestObs(t, e, "sess-1", "user_prompt", "second event", "", now-30000)
+	insertTestObs(t, e, "sess-1", "user_prompt", "third event", "", now)
 
 	resp, err := e.Timeline(ctx, TimelineRequest{
 		Window: "1h",
@@ -161,8 +161,8 @@ func TestEngine_Timeline_WithAnchor(t *testing.T) {
 	ctx := context.Background()
 	now := time.Now().UnixMilli()
 
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "old event", "", now-3600000)
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "recent event", "", now)
+	insertTestObs(t, e, "sess-1", "user_prompt", "old event", "", now-3600000)
+	insertTestObs(t, e, "sess-1", "user_prompt", "recent event", "", now)
 
 	// Search to get an ID.
 	searchResp, err := e.Search(ctx, SearchRequest{Query: "recent", Limit: 1})
@@ -296,7 +296,7 @@ func TestEngine_Status(t *testing.T) {
 
 	// Insert some observations.
 	for i := 0; i < 5; i++ {
-		insertTestObs(t, e, "sess-1", "user_prompt_submit", "test observation", "", time.Now().UnixMilli())
+		insertTestObs(t, e, "sess-1", "user_prompt", "test observation", "", time.Now().UnixMilli())
 	}
 
 	status, err = e.Status(ctx)
@@ -312,7 +312,7 @@ func TestEngine_Purge(t *testing.T) {
 	e := newTestEngine(t)
 	ctx := context.Background()
 
-	insertTestObs(t, e, "sess-1", "user_prompt_submit", "will be purged", "", time.Now().UnixMilli())
+	insertTestObs(t, e, "sess-1", "user_prompt", "will be purged", "", time.Now().UnixMilli())
 
 	if err := e.Purge(ctx); err != nil {
 		t.Fatal(err)
