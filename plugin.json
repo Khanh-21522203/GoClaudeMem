@@ -1,0 +1,64 @@
+{
+  "name": "goclaudemem",
+  "version": "0.1.0",
+  "displayName": "GoClaudeMem",
+  "description": "Per-project memory and indexing for Claude Code sessions.",
+  "author": "GoClaudeMem",
+  "engine": {
+    "claudeCode": ">=1.0.0"
+  },
+
+  "mcp": {
+    "transport": "stdio",
+    "command": "goclaudemem",
+    "args": ["serve"],
+    "env": {
+      "GOCLAUDEMEM_LOG_LEVEL": "info"
+    },
+    "startupTimeoutMs": 5000,
+    "shutdownTimeoutMs": 3000
+  },
+
+  "hooks": {
+    "SessionStart":       { "handler": "internal", "async": true },
+    "UserPromptSubmit":   { "handler": "internal", "async": true },
+    "PostToolUse":        { "handler": "internal", "async": true },
+    "Stop":               { "handler": "internal", "async": true },
+    "SessionEnd":         { "handler": "internal", "async": true }
+  },
+
+  "commands": [
+    { "name": "mem",       "description": "Memory operations",       "subcommands": ["search", "recall", "forget", "status", "purge"] },
+    { "name": "index",     "description": "Index framework",         "subcommands": ["list", "status", "build", "query", "get", "compact", "purge"] },
+    { "name": "pageindex", "description": "PageIndex convenience",   "subcommands": ["build", "search", "open", "status"] }
+  ],
+
+  "tools": [
+    "memory.search",
+    "memory.timeline",
+    "memory.get",
+    "memory.forget",
+    "memory.status",
+    "index.list",
+    "index.status",
+    "index.build",
+    "index.query",
+    "index.get",
+    "index.compact",
+    "index.purge",
+    "pageindex.build",
+    "pageindex.search",
+    "pageindex.getPage",
+    "pageindex.status"
+  ],
+
+  "storage": {
+    "location": ".goclaudemem/",
+    "gitignore": true
+  },
+
+  "network": {
+    "listeners": "forbidden",
+    "outbound": "forbidden"
+  }
+}
